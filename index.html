@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover your style at Sole District. Explore quality footwear for every occasion.">
+    <meta name="theme-color" content="#17121f">
+
+    <title>Sole District | Step Into Your Style</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">SOLE<span>DISTRICT.</span></a>
+
+        <nav class="navbar" id="navbar">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="cart-button" id="cart-button">
+            Cart (<span id="cart-count">0</span>)
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR STYLE. YOUR STRIDE.</p>
+
+                <h1>Step Into<br><span>Your Style.</span></h1>
+
+                <p>
+                    From everyday essentials to statement footwear,
+                    discover shoes that move with you.
+                </p>
+
+                <a href="#shop" class="primary-button">Explore Collection</a>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-image-text">
+                    <span>SOLE DISTRICT</span>
+                    <h2>Walk Bold.</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories section" id="categories">
+            <div class="section-heading">
+                <p class="eyebrow">FIND YOUR FIT</p>
+                <h2>Shop by Category</h2>
+                <p>Something for every step and every occasion.</p>
+            </div>
+
+            <div class="category-grid">
+                <a href="#shop" class="category-card" data-category="Sneakers">
+                    <span>01</span>
+                    <h3>Sneakers</h3>
+                </a>
+
+                <a href="#shop" class="category-card" data-category="Formal Shoes">
+                    <span>02</span>
+                    <h3>Formal Shoes</h3>
+                </a>
+
+                <a href="#shop" class="category-card" data-category="Heels">
+                    <span>03</span>
+                    <h3>Heels</h3>
+                </a>
+
+                <a href="#shop" class="category-card" data-category="Flats">
+                    <span>04</span>
+                    <h3>Flats</h3>
+                </a>
+
+                <a href="#shop" class="category-card" data-category="Sports Shoes">
+                    <span>05</span>
+                    <h3>Sports Shoes</h3>
+                </a>
+
+                <a href="#shop" class="category-card" data-category="Sandals & Slippers">
+                    <span>06</span>
+                    <h3>Sandals & Slippers</h3>
+                </a>
+            </div>
+        </section>
+
+        <section class="shop section" id="shop">
+            <div class="section-heading">
+                <p class="eyebrow">THE COLLECTION</p>
+                <h2>Find Your Next Favourite</h2>
+                <p>Explore our footwear collection.</p>
+            </div>
+
+            <div class="shop-controls">
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search footwear..."
+                    aria-label="Search products"
+                >
+
+                <select id="category-filter" aria-label="Filter by category">
+                    <option value="All">All Categories</option>
+                    <option value="Sneakers">Sneakers</option>
+                    <option value="Formal Shoes">Formal Shoes</option>
+                    <option value="Heels">Heels</option>
+                    <option value="Flats">Flats</option>
+                    <option value="Sports Shoes">Sports Shoes</option>
+                    <option value="Sandals & Slippers">Sandals & Slippers</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be added with JavaScript. -->
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div>
+                <p class="eyebrow">ABOUT SOLE DISTRICT</p>
+                <h2>Every Step Tells a Story.</h2>
+            </div>
+
+            <p>
+                Sole District is built around the idea that footwear
+                should express personality, confidence and comfort.
+                Whatever your destination, make every step count.
+            </p>
+        </section>
+
+        <section class="contact section" id="contact">
+            <p class="eyebrow">LET'S CONNECT</p>
+            <h2>Ready for Your Next Step?</h2>
+            <p>Have a question about a product? Send us an enquiry.</p>
+            <a href="#" class="primary-button" id="whatsapp-link">
+                Enquire on WhatsApp
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#home" class="logo">SOLE<span>DISTRICT.</span></a>
+        <p>Step Into Your Style.</p>
+        <p>&copy; 2026 Sole District. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
