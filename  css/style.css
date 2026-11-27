@@ -739,3 +739,58 @@ a {
     }
 }
 
+
+/* =========================================
+   PRODUCT IMAGE SIZE FIX
+========================================= */
+
+.product-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f4f4f4;
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Prevent product grid from causing horizontal overflow */
+
+.product-grid {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 220px), 1fr)
+    );
+}
+
+/* Mobile image adjustment */
+
+@media (max-width: 600px) {
+    .product-image {
+        height: 180px;
+    }
+}
+
+/* Prevent horizontal page scrolling */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+
