@@ -1,14 +1,11 @@
 
 /* =========================================
-   SOLE DISTRICT
-   COMPLETE SHOPPING FUNCTIONALITY
+   SOLE DISTRICT — SHOPPING FUNCTIONALITY
 ========================================= */
 
-
-/* 1. CONFIGURATION */
+/* CONFIGURATION */
 
 const businessWhatsAppNumber = "2348000000000";
-
 const STORAGE_KEY = "soleDistrictCart";
 
 const currencyFormatter = new Intl.NumberFormat("en-NG", {
@@ -18,10 +15,9 @@ const currencyFormatter = new Intl.NumberFormat("en-NG", {
 });
 
 
-/* 2. PRODUCT CATALOGUE */
+/* PRODUCT CATALOGUE */
 
 const products = [
-
     {
         id: 1,
         name: "Urban Flex",
@@ -31,7 +27,6 @@ const products = [
         sizes: [39, 40, 41, 42, 43],
         image: "assets/images/products/urban-flex.jpg"
     },
-
     {
         id: 2,
         name: "Street Motion",
@@ -41,7 +36,6 @@ const products = [
         sizes: [38, 39, 40, 41, 42],
         image: "assets/images/products/street-motion.jpg"
     },
-
     {
         id: 3,
         name: "Executive Classic",
@@ -51,7 +45,6 @@ const products = [
         sizes: [40, 41, 42, 43, 44],
         image: "assets/images/products/executive-classic.jpg"
     },
-
     {
         id: 4,
         name: "Oxford Prime",
@@ -61,7 +54,6 @@ const products = [
         sizes: [40, 41, 42, 43, 44],
         image: "assets/images/products/oxford-prime.jpg"
     },
-
     {
         id: 5,
         name: "Elegance Heel",
@@ -71,7 +63,6 @@ const products = [
         sizes: [36, 37, 38, 39, 40],
         image: "assets/images/products/elegance-heel.jpg"
     },
-
     {
         id: 6,
         name: "Velvet Grace",
@@ -81,7 +72,6 @@ const products = [
         sizes: [36, 37, 38, 39, 40],
         image: "assets/images/products/velvet-grace.jpg"
     },
-
     {
         id: 7,
         name: "Everyday Muse",
@@ -91,7 +81,6 @@ const products = [
         sizes: [36, 37, 38, 39, 40],
         image: "assets/images/products/everyday-muse.jpg"
     },
-
     {
         id: 8,
         name: "Soft Step",
@@ -101,7 +90,6 @@ const products = [
         sizes: [36, 37, 38, 39, 40],
         image: "assets/images/products/soft-step.jpg"
     },
-
     {
         id: 9,
         name: "Active Rush",
@@ -111,7 +99,6 @@ const products = [
         sizes: [39, 40, 41, 42, 43],
         image: "assets/images/products/active-rush.jpg"
     },
-
     {
         id: 10,
         name: "Velocity Pro",
@@ -121,7 +108,6 @@ const products = [
         sizes: [39, 40, 41, 42, 43],
         image: "assets/images/products/velocity-pro.jpg"
     },
-
     {
         id: 11,
         name: "Summer Ease",
@@ -131,7 +117,6 @@ const products = [
         sizes: [36, 37, 38, 39, 40],
         image: "assets/images/products/summer-ease.jpg"
     },
-
     {
         id: 12,
         name: "Cloud Walk",
@@ -141,56 +126,37 @@ const products = [
         sizes: [37, 38, 39, 40, 41],
         image: "assets/images/products/cloud-walk.jpg"
     }
-
 ];
 
 
-/* 3. DOM ELEMENTS */
+/* DOM ELEMENTS */
 
 const productGrid = document.getElementById("product-grid");
-
 const searchInput = document.getElementById("search-input");
-
 const categoryFilter = document.getElementById("category-filter");
-
 const productResultCount = document.getElementById("product-result-count");
 
 const cartButton = document.getElementById("cart-button");
-
 const cartCount = document.getElementById("cart-count");
-
 const cartSection = document.getElementById("cart-section");
-
 const cartItemsContainer = document.getElementById("cart-items");
-
 const cartTotal = document.getElementById("cart-total");
-
 const checkoutButton = document.getElementById("checkout-button");
 
 const closeCartButton = document.getElementById("close-cart");
-
 const cartBackdrop = document.getElementById("cart-backdrop");
-
 const continueShoppingButton = document.getElementById("continue-shopping");
 
 const menuToggle = document.getElementById("menu-toggle");
-
 const navbar = document.getElementById("navbar");
-
 const whatsappLink = document.getElementById("whatsapp-link");
 
 
-/* 4. SHOPPING CART DATA */
-
-let cart = loadCart();
-
-
-/* 5. HELPER FUNCTIONS */
+/* HELPER FUNCTIONS */
 
 function formatPrice(amount) {
     return currencyFormatter.format(amount);
 }
-
 
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => {
@@ -206,20 +172,12 @@ function escapeHTML(value) {
     });
 }
 
-
 function getProduct(productId) {
     return products.find(product => product.id === Number(productId));
 }
 
 
-function saveCart() {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    } catch (error) {
-        console.warn("The cart could not be saved in this browser.", error);
-    }
-}
-
+/* CART STORAGE */
 
 function loadCart() {
     try {
@@ -239,7 +197,11 @@ function loadCart() {
                 item.quantity > 0 &&
                 item.quantity <= 99
             );
-        });
+        }).map(item => ({
+            productId: Number(item.productId),
+            size: Number(item.size),
+            quantity: Number(item.quantity)
+        }));
 
     } catch (error) {
         console.warn("Could not restore the saved cart.", error);
@@ -247,35 +209,38 @@ function loadCart() {
     }
 }
 
+let cart = loadCart();
 
-/* 6. DISPLAY PRODUCTS */
+function saveCart() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch (error) {
+        console.warn("The cart could not be saved.", error);
+    }
+}
+
+
+/* DISPLAY PRODUCTS */
 
 function displayProducts(productList = products) {
-
-    if (!productGrid) {
-        return;
-    }
 
     productGrid.innerHTML = "";
 
     if (productList.length === 0) {
-
         productGrid.innerHTML = `
             <div class="no-products">
-                <h3>No products found.</h3>
+                <h3>NO MATCHES FOUND.</h3>
                 <p>Try another search term or category.</p>
             </div>
         `;
 
         productResultCount.textContent = "0 products found.";
-
         return;
     }
 
     productList.forEach(product => {
 
         const card = document.createElement("article");
-
         card.className = "product-card";
 
         const sizeOptions = product.sizes.map(size => `
@@ -299,7 +264,6 @@ function displayProducts(productList = products) {
             </div>
 
             <div class="product-info">
-
                 <p class="product-category">
                     ${escapeHTML(product.category)}
                 </p>
@@ -314,9 +278,7 @@ function displayProducts(productList = products) {
                     Colour: ${escapeHTML(product.colour)}
                 </p>
 
-                <label for="size-${product.id}">
-                    Select size
-                </label>
+                <label for="size-${product.id}">SELECT SIZE</label>
 
                 <select
                     id="size-${product.id}"
@@ -331,14 +293,12 @@ function displayProducts(productList = products) {
                     type="button"
                     data-product-id="${product.id}"
                 >
-                    Add to Cart
+                    ADD TO BAG +
                 </button>
-
             </div>
         `;
 
         const image = card.querySelector("img");
-
         const fallback = card.querySelector(".image-fallback");
 
         image.addEventListener("error", () => {
@@ -347,21 +307,18 @@ function displayProducts(productList = products) {
         }, { once: true });
 
         productGrid.appendChild(card);
-
     });
 
     productResultCount.textContent =
         `${productList.length} product${productList.length === 1 ? "" : "s"} found.`;
-
 }
 
 
-/* 7. SEARCH AND FILTER */
+/* SEARCH AND FILTER */
 
 function filterProducts() {
 
     const searchTerm = searchInput.value.trim().toLowerCase();
-
     const selectedCategory = categoryFilter.value;
 
     const filteredProducts = products.filter(product => {
@@ -376,29 +333,22 @@ function filterProducts() {
             product.category === selectedCategory;
 
         return matchesSearch && matchesCategory;
-
     });
 
     displayProducts(filteredProducts);
-
 }
 
-
 searchInput.addEventListener("input", filterProducts);
-
 categoryFilter.addEventListener("change", filterProducts);
 
 
-/* 8. CATEGORY CARD FILTERING */
+/* CATEGORY BUTTONS */
 
 document.querySelectorAll(".category-card").forEach(card => {
 
     card.addEventListener("click", () => {
 
-        const category = card.dataset.category;
-
-        categoryFilter.value = category;
-
+        categoryFilter.value = card.dataset.category;
         searchInput.value = "";
 
         filterProducts();
@@ -406,20 +356,18 @@ document.querySelectorAll(".category-card").forEach(card => {
         document.getElementById("shop").scrollIntoView({
             behavior: "smooth"
         });
-
     });
-
 });
 
 
-/* 9. ADD PRODUCTS TO CART */
+/* ADD TO CART */
 
 function addToCart(productId, size) {
 
     const product = getProduct(productId);
 
     if (!product || !product.sizes.includes(Number(size))) {
-        return;
+        return false;
     }
 
     const existingItem = cart.find(item =>
@@ -431,7 +379,7 @@ function addToCart(productId, size) {
 
         if (existingItem.quantity >= 99) {
             alert("The maximum quantity for this item is 99.");
-            return;
+            return false;
         }
 
         existingItem.quantity++;
@@ -443,51 +391,47 @@ function addToCart(productId, size) {
             size: Number(size),
             quantity: 1
         });
-
     }
 
     saveCart();
-
     updateCart();
 
+    return true;
 }
-
-
-/* 10. PRODUCT GRID EVENT LISTENER */
 
 productGrid.addEventListener("click", event => {
 
     const button = event.target.closest(".add-to-cart");
 
-    if (!button) {
-        return;
-    }
-
-    const productId = Number(button.dataset.productId);
+    if (!button) return;
 
     const productCard = button.closest(".product-card");
-
     const sizeSelect = productCard.querySelector(".size-select");
 
-    addToCart(productId, Number(sizeSelect.value));
+    const added = addToCart(
+        Number(button.dataset.productId),
+        Number(sizeSelect.value)
+    );
+
+    if (!added) return;
 
     const originalText = button.textContent;
 
-    button.textContent = "Added ✓";
+    button.textContent = "ADDED ✓";
+    button.classList.add("added");
 
     setTimeout(() => {
         button.textContent = originalText;
+        button.classList.remove("added");
     }, 1000);
-
 });
 
 
-/* 11. UPDATE CART DISPLAY */
+/* UPDATE CART */
 
 function updateCart() {
 
     let total = 0;
-
     let totalQuantity = 0;
 
     cartItemsContainer.innerHTML = "";
@@ -495,9 +439,7 @@ function updateCart() {
     if (cart.length === 0) {
 
         cartItemsContainer.innerHTML = `
-            <p class="empty-cart">
-                Your cart is currently empty.
-            </p>
+            <p class="empty-cart">Your bag is currently empty.</p>
         `;
 
     } else {
@@ -506,18 +448,14 @@ function updateCart() {
 
             const product = getProduct(item.productId);
 
-            if (!product) {
-                return;
-            }
+            if (!product) return;
 
             const itemTotal = product.price * item.quantity;
 
             total += itemTotal;
-
             totalQuantity += item.quantity;
 
             const cartItem = document.createElement("div");
-
             cartItem.className = "cart-item";
 
             cartItem.innerHTML = `
@@ -528,7 +466,6 @@ function updateCart() {
                 >
 
                 <div class="cart-item-details">
-
                     <h4>${escapeHTML(product.name)}</h4>
 
                     <p>
@@ -542,13 +479,11 @@ function updateCart() {
 
                     <div class="cart-item-actions">
 
-                        <button
-                            type="button"
+                        <button type="button"
                             class="quantity-button"
                             data-action="decrease"
                             data-index="${index}"
-                            aria-label="Decrease quantity of ${escapeHTML(product.name)}"
-                        >
+                            aria-label="Decrease quantity">
                             −
                         </button>
 
@@ -556,27 +491,21 @@ function updateCart() {
                             ${item.quantity}
                         </span>
 
-                        <button
-                            type="button"
+                        <button type="button"
                             class="quantity-button"
                             data-action="increase"
                             data-index="${index}"
-                            aria-label="Increase quantity of ${escapeHTML(product.name)}"
-                        >
+                            aria-label="Increase quantity">
                             +
                         </button>
 
-                        <button
-                            type="button"
+                        <button type="button"
                             class="remove-item"
                             data-action="remove"
-                            data-index="${index}"
-                        >
+                            data-index="${index}">
                             Remove
                         </button>
-
                     </div>
-
                 </div>
             `;
 
@@ -587,39 +516,28 @@ function updateCart() {
             }, { once: true });
 
             cartItemsContainer.appendChild(cartItem);
-
         });
-
     }
 
     cartCount.textContent = totalQuantity;
-
     cartTotal.textContent = formatPrice(total);
-
     checkoutButton.disabled = cart.length === 0;
-
 }
 
 
-/* 12. CHANGE QUANTITY OR REMOVE ITEMS */
+/* QUANTITY AND REMOVE ACTIONS */
 
 cartItemsContainer.addEventListener("click", event => {
 
     const button = event.target.closest("button[data-action]");
 
-    if (!button) {
-        return;
-    }
+    if (!button) return;
 
     const index = Number(button.dataset.index);
-
     const action = button.dataset.action;
-
     const item = cart[index];
 
-    if (!item) {
-        return;
-    }
+    if (!item) return;
 
     if (action === "increase") {
 
@@ -628,7 +546,6 @@ cartItemsContainer.addEventListener("click", event => {
         } else {
             alert("The maximum quantity for this item is 99.");
         }
-
     }
 
     if (action === "decrease") {
@@ -638,7 +555,6 @@ cartItemsContainer.addEventListener("click", event => {
         if (item.quantity <= 0) {
             cart.splice(index, 1);
         }
-
     }
 
     if (action === "remove") {
@@ -646,74 +562,59 @@ cartItemsContainer.addEventListener("click", event => {
     }
 
     saveCart();
-
     updateCart();
-
 });
 
 
-/* 13. OPEN AND CLOSE CART */
+/* OPEN AND CLOSE CART */
 
 function openCart() {
-
     cartSection.hidden = false;
-
     cartSection.setAttribute("aria-hidden", "false");
 
     document.body.classList.add("cart-open");
-
     closeCartButton.focus();
-
 }
 
-
 function closeCart() {
-
     cartSection.hidden = true;
-
     cartSection.setAttribute("aria-hidden", "true");
 
     document.body.classList.remove("cart-open");
-
     cartButton.focus();
-
 }
 
-
 cartButton.addEventListener("click", openCart);
-
 closeCartButton.addEventListener("click", closeCart);
-
 cartBackdrop.addEventListener("click", closeCart);
-
 continueShoppingButton.addEventListener("click", closeCart);
 
 
-/* 14. KEYBOARD SUPPORT */
+/* KEYBOARD SUPPORT */
 
 document.addEventListener("keydown", event => {
 
     if (event.key === "Escape" && !cartSection.hidden) {
         closeCart();
     }
-
 });
 
 
-/* 15. WHATSAPP CHECKOUT */
+/* WHATSAPP CHECKOUT */
 
 function checkoutOnWhatsApp() {
 
-    if (cart.length === 0) {
+    if (cart.length === 0) return;
+
+    if (!/^\d{10,15}$/.test(businessWhatsAppNumber) ||
+        businessWhatsAppNumber === "2348000000000") {
+
+        alert("Please configure your real business WhatsApp number before checkout.");
         return;
     }
 
-    if (!/^\d{10,15}$/.test(businessWhatsAppNumber)) {
-        alert("Please configure a valid business WhatsApp number before checkout.");
-        return;
-    }
-
-    let message = "Hello Sole District! I would like to make an enquiry about the following items:\n\n";
+    let message =
+        "Hello Sole District! I would like to enquire about these items:\n\n";
 
     let total = 0;
 
@@ -721,71 +622,59 @@ function checkoutOnWhatsApp() {
 
         const product = getProduct(item.productId);
 
-        if (!product) {
-            return;
-        }
+        if (!product) return;
 
         const itemTotal = product.price * item.quantity;
-
         total += itemTotal;
 
         message += `${index + 1}. ${product.name}\n`;
-
         message += `Category: ${product.category}\n`;
-
         message += `Size: ${item.size}\n`;
-
         message += `Colour: ${product.colour}\n`;
-
         message += `Quantity: ${item.quantity}\n`;
-
         message += `Price: ${formatPrice(itemTotal)}\n\n`;
-
     });
 
     message += `Subtotal: ${formatPrice(total)}\n\n`;
-
-    message += "Please confirm product availability and delivery details. Thank you!";
+    message += "Please confirm availability and delivery details. Thank you!";
 
     const whatsappURL =
         `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(message)}`;
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer");
-
 }
-
 
 checkoutButton.addEventListener("click", checkoutOnWhatsApp);
 
 
-/* 16. GENERAL WHATSAPP ENQUIRY */
+/* GENERAL WHATSAPP ENQUIRY */
 
 function setupWhatsAppEnquiry() {
 
-    if (!/^\d{10,15}$/.test(businessWhatsAppNumber)) {
+    if (!whatsappLink) return;
+
+    if (!/^\d{10,15}$/.test(businessWhatsAppNumber) ||
+        businessWhatsAppNumber === "2348000000000") {
+
         whatsappLink.addEventListener("click", event => {
             event.preventDefault();
 
-            alert("Please configure your business WhatsApp number first.");
+            alert("Please configure your real business WhatsApp number first.");
         });
 
         return;
     }
 
     const message = encodeURIComponent(
-        "Hello Sole District! I would like to make an enquiry about your footwear collection."
+        "Hello Sole District! I would like to enquire about your footwear collection."
     );
 
     whatsappLink.href =
         `https://wa.me/${businessWhatsAppNumber}?text=${message}`;
-
 }
 
 
-setupWhatsAppEnquiry();
-
-
-/* 17. MOBILE NAVIGATION */
+/* MOBILE NAVIGATION */
 
 menuToggle.addEventListener("click", () => {
 
@@ -799,9 +688,7 @@ menuToggle.addEventListener("click", () => {
     );
 
     menuToggle.textContent = isOpen ? "✕" : "☰";
-
 });
-
 
 navbar.querySelectorAll("a").forEach(link => {
 
@@ -810,26 +697,20 @@ navbar.querySelectorAll("a").forEach(link => {
         navbar.classList.remove("active");
 
         menuToggle.setAttribute("aria-expanded", "false");
-
         menuToggle.setAttribute("aria-label", "Open navigation menu");
 
         menuToggle.textContent = "☰";
-
     });
-
 });
 
 
-/* 18. INITIALISE WEBSITE */
+/* INITIALISE WEBSITE */
 
 function initialiseWebsite() {
 
     displayProducts();
-
     updateCart();
-
     setupWhatsAppEnquiry();
-
 }
 
 initialiseWebsite();
