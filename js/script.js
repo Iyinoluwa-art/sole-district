@@ -1,7 +1,7 @@
 
-// ==========================================
+// =========================================
 // 1. PRODUCT CATALOGUE
-// ==========================================
+// =========================================
 
 const products = [
     {
@@ -9,167 +9,188 @@ const products = [
         name: "Urban Flex",
         category: "Sneakers",
         price: 45000,
-        sizes: ["39", "40", "41", "42", "43"],
         colour: "Black",
-        emoji: "👟"
+        sizes: [39, 40, 41, 42, 43],
+        image: "assets/images/products/urban-flex.jpg"
     },
     {
         id: 2,
         name: "Street Motion",
         category: "Sneakers",
         price: 52000,
-        sizes: ["38", "39", "40", "41", "42"],
         colour: "White",
-        emoji: "👟"
+        sizes: [38, 39, 40, 41, 42],
+        image: "assets/images/products/street-motion.jpg"
     },
     {
         id: 3,
         name: "Executive Classic",
         category: "Formal Shoes",
         price: 68000,
-        sizes: ["40", "41", "42", "43", "44"],
         colour: "Brown",
-        emoji: "👞"
+        sizes: [40, 41, 42, 43, 44],
+        image: "assets/images/products/executive-classic.jpg"
     },
     {
         id: 4,
         name: "Oxford Prime",
         category: "Formal Shoes",
         price: 75000,
-        sizes: ["40", "41", "42", "43", "44"],
         colour: "Black",
-        emoji: "👞"
+        sizes: [40, 41, 42, 43, 44],
+        image: "assets/images/products/oxford-prime.jpg"
     },
     {
         id: 5,
         name: "Elegance Heel",
         category: "Heels",
         price: 38000,
-        sizes: ["36", "37", "38", "39", "40"],
         colour: "Black",
-        emoji: "👠"
+        sizes: [36, 37, 38, 39, 40],
+        image: "assets/images/products/elegance-heel.jpg"
     },
     {
         id: 6,
         name: "Velvet Grace",
         category: "Heels",
         price: 42000,
-        sizes: ["36", "37", "38", "39", "40"],
         colour: "Purple",
-        emoji: "👠"
+        sizes: [36, 37, 38, 39, 40],
+        image: "assets/images/products/velvet-grace.jpg"
     },
     {
         id: 7,
         name: "Everyday Muse",
         category: "Flats",
         price: 25000,
-        sizes: ["36", "37", "38", "39", "40"],
         colour: "Nude",
-        emoji: "🥿"
+        sizes: [36, 37, 38, 39, 40],
+        image: "assets/images/products/everyday-muse.jpg"
     },
     {
         id: 8,
         name: "Soft Step",
         category: "Flats",
         price: 28000,
-        sizes: ["36", "37", "38", "39", "40"],
         colour: "Black",
-        emoji: "🥿"
+        sizes: [36, 37, 38, 39, 40],
+        image: "assets/images/products/soft-step.jpg"
     },
     {
         id: 9,
         name: "Active Rush",
         category: "Sports Shoes",
         price: 55000,
-        sizes: ["39", "40", "41", "42", "43"],
         colour: "Blue",
-        emoji: "👟"
+        sizes: [39, 40, 41, 42, 43],
+        image: "assets/images/products/active-rush.jpg"
     },
     {
         id: 10,
         name: "Velocity Pro",
         category: "Sports Shoes",
         price: 62000,
-        sizes: ["39", "40", "41", "42", "43"],
         colour: "Black",
-        emoji: "👟"
+        sizes: [39, 40, 41, 42, 43],
+        image: "assets/images/products/velocity-pro.jpg"
     },
     {
         id: 11,
         name: "Summer Ease",
         category: "Sandals & Slippers",
         price: 18000,
-        sizes: ["36", "37", "38", "39", "40"],
         colour: "Brown",
-        emoji: "🩴"
+        sizes: [36, 37, 38, 39, 40],
+        image: "assets/images/products/summer-ease.jpg"
     },
     {
         id: 12,
         name: "Cloud Walk",
         category: "Sandals & Slippers",
         price: 15000,
-        sizes: ["37", "38", "39", "40", "41"],
         colour: "White",
-        emoji: "🩴"
+        sizes: [37, 38, 39, 40, 41],
+        image: "assets/images/products/cloud-walk.jpg"
     }
 ];
 
-// ==========================================
-// 2. CART AND ELEMENT REFERENCES
-// ==========================================
 
-let cart = [];
+// =========================================
+// 2. ELEMENT REFERENCES
+// =========================================
 
 const productGrid = document.getElementById("product-grid");
-const cartCount = document.getElementById("cart-count");
+const searchInput = document.getElementById("search-input");
+const categoryFilter = document.getElementById("category-filter");
 
 const cartButton = document.getElementById("cart-button");
 const cartSection = document.getElementById("cart-section");
 const closeCartButton = document.getElementById("close-cart");
-
-const cartItems = document.getElementById("cart-items");
+const cartItemsContainer = document.getElementById("cart-items");
+const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
-
 const checkoutButton = document.getElementById("checkout-button");
 
-const searchInput = document.getElementById("search-input");
-const categoryFilter = document.getElementById("category-filter");
+const whatsappLink = document.getElementById("whatsapp-link");
 
-// ==========================================
-// 3. PRICE FORMATTING
-// ==========================================
+
+// =========================================
+// 3. CART AND WHATSAPP SETTINGS
+// =========================================
+
+// Replace this demo number only with a public
+// business WhatsApp number before publishing.
+
+const businessWhatsAppNumber = "2348000000000";
+
+let cart = [];
+
+
+// =========================================
+// 4. PRICE FORMATTING
+// =========================================
 
 function formatPrice(price) {
-    return "₦" + price.toLocaleString("en-NG");
+    return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0
+    }).format(price);
 }
 
-// ==========================================
-// 4. DISPLAY PRODUCTS
-// ==========================================
 
-function displayProducts(items) {
+// =========================================
+// 5. DISPLAY PRODUCTS
+// =========================================
+
+function displayProducts(productList) {
+    if (!productGrid) return;
+
     productGrid.innerHTML = "";
 
-    if (items.length === 0) {
+    if (productList.length === 0) {
         productGrid.innerHTML = `
-            <p class="empty-message">
+            <p class="no-products">
                 No products found. Try another search.
             </p>
         `;
         return;
     }
 
-    items.forEach(product => {
+    productList.forEach(product => {
         const productCard = document.createElement("article");
-
         productCard.className = "product-card";
 
         productCard.innerHTML = `
             <div class="product-image">
-                ${product.emoji}
+                <img
+                    src="${product.image}"
+                    alt="${product.name} footwear"
+                    loading="lazy"
+                >
             </div>
 
-            <div class="product-details">
+            <div class="product-info">
                 <p class="product-category">
                     ${product.category}
                 </p>
@@ -180,7 +201,7 @@ function displayProducts(items) {
                     ${formatPrice(product.price)}
                 </p>
 
-                <p class="product-category">
+                <p class="product-colour">
                     Colour: ${product.colour}
                 </p>
 
@@ -188,15 +209,18 @@ function displayProducts(items) {
                     Select Size
                 </label>
 
-                <select id="size-${product.id}">
+                <select
+                    id="size-${product.id}"
+                    class="size-select"
+                >
                     ${product.sizes.map(size =>
                         `<option value="${size}">${size}</option>`
                     ).join("")}
                 </select>
 
                 <button
-                    class="add-cart-button"
-                    data-product-id="${product.id}"
+                    class="add-to-cart"
+                    data-id="${product.id}"
                 >
                     Add to Cart
                 </button>
@@ -207,14 +231,16 @@ function displayProducts(items) {
     });
 }
 
-displayProducts(products);
 
-// ==========================================
-// 5. SEARCH AND CATEGORY FILTER
-// ==========================================
+// =========================================
+// 6. SEARCH AND CATEGORY FILTER
+// =========================================
 
 function filterProducts() {
-    const searchTerm = searchInput.value.toLowerCase();
+    const searchTerm = searchInput.value
+        .trim()
+        .toLowerCase();
+
     const selectedCategory = categoryFilter.value;
 
     const filteredProducts = products.filter(product => {
@@ -224,7 +250,7 @@ function filterProducts() {
             product.colour.toLowerCase().includes(searchTerm);
 
         const matchesCategory =
-            selectedCategory === "All" ||
+            selectedCategory === "all" ||
             product.category === selectedCategory;
 
         return matchesSearch && matchesCategory;
@@ -233,144 +259,167 @@ function filterProducts() {
     displayProducts(filteredProducts);
 }
 
-searchInput.addEventListener("input", filterProducts);
+if (searchInput) {
+    searchInput.addEventListener("input", filterProducts);
+}
 
-categoryFilter.addEventListener("change", filterProducts);
+if (categoryFilter) {
+    categoryFilter.addEventListener("change", filterProducts);
+}
 
-// ==========================================
-// 6. CATEGORY CARD FILTERING
-// ==========================================
+
+// =========================================
+// 7. CATEGORY CARD FILTERING
+// =========================================
 
 document.querySelectorAll(".category-card").forEach(card => {
     card.addEventListener("click", () => {
-        categoryFilter.value = card.dataset.category;
+        const category = card.dataset.category;
+
+        categoryFilter.value = category;
         filterProducts();
+
+        document.getElementById("shop").scrollIntoView({
+            behavior: "smooth"
+        });
     });
 });
 
-// ==========================================
-// 7. CART OPENING AND CLOSING
-// ==========================================
+
+// =========================================
+// 8. ADD PRODUCTS TO CART
+// =========================================
+
+if (productGrid) {
+    productGrid.addEventListener("click", event => {
+        const button = event.target.closest(".add-to-cart");
+
+        if (!button) return;
+
+        const productId = Number(button.dataset.id);
+
+        const product = products.find(
+            item => item.id === productId
+        );
+
+        const sizeSelect = document.getElementById(
+            `size-${productId}`
+        );
+
+        const selectedSize = Number(sizeSelect.value);
+
+        const existingItem = cart.find(item =>
+            item.id === productId &&
+            item.size === selectedSize
+        );
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                ...product,
+                size: selectedSize,
+                quantity: 1
+            });
+        }
+
+        updateCart();
+
+        button.textContent = "Added!";
+
+        setTimeout(() => {
+            button.textContent = "Add to Cart";
+        }, 900);
+    });
+}
+
+
+// =========================================
+// 9. OPEN AND CLOSE CART
+// =========================================
 
 function openCart() {
+    if (!cartSection) return;
+
     cartSection.classList.add("active");
     cartSection.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    closeCartButton.focus();
+    document.body.classList.add("cart-open");
+
+    if (closeCartButton) {
+        closeCartButton.focus();
+    }
 }
 
 function closeCart() {
+    if (!cartSection) return;
+
     cartSection.classList.remove("active");
     cartSection.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    cartButton.focus();
+    document.body.classList.remove("cart-open");
 }
 
-cartButton.addEventListener("click", openCart);
+if (cartButton) {
+    cartButton.addEventListener("click", openCart);
+}
 
-closeCartButton.addEventListener("click", closeCart);
+if (closeCartButton) {
+    closeCartButton.addEventListener("click", closeCart);
+}
 
-// Close when the dark background is clicked
-cartSection.addEventListener("click", event => {
-    if (event.target === cartSection) {
-        closeCart();
-    }
-});
+if (cartSection) {
+    cartSection.addEventListener("click", event => {
+        if (event.target === cartSection) {
+            closeCart();
+        }
+    });
+}
 
-// Close with Escape key
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape" &&
-        cartSection.classList.contains("active")) {
+    if (event.key === "Escape") {
         closeCart();
     }
 });
 
-// ==========================================
-// 8. ADD PRODUCTS TO CART
-// ==========================================
 
-productGrid.addEventListener("click", event => {
-    const button = event.target.closest(".add-cart-button");
-
-    if (!button) return;
-
-    const productId = Number(button.dataset.productId);
-
-    const product = products.find(item => item.id === productId);
-
-    const sizeSelect = document.getElementById(`size-${productId}`);
-
-    const selectedSize = sizeSelect.value;
-
-    const existingItem = cart.find(item =>
-        item.id === productId && item.size === selectedSize
-    );
-
-    if (existingItem) {
-        existingItem.quantity++;
-    } else {
-        cart.push({
-            ...product,
-            size: selectedSize,
-            quantity: 1
-        });
-    }
-
-    updateCart();
-
-    button.textContent = "Added!";
-
-    setTimeout(() => {
-        button.textContent = "Add to Cart";
-    }, 1000);
-});
-
-// ==========================================
-// 9. UPDATE CART DISPLAY
-// ==========================================
+// =========================================
+// 10. UPDATE CART
+// =========================================
 
 function updateCart() {
-    const totalItems = cart.reduce(
-        (total, item) => total + item.quantity,
-        0
-    );
+    if (!cartItemsContainer) return;
 
-    cartCount.textContent = totalItems;
-
-    const subtotal = cart.reduce(
-        (total, item) => total + item.price * item.quantity,
-        0
-    );
-
-    cartTotal.textContent = formatPrice(subtotal);
-
-    checkoutButton.disabled = cart.length === 0;
+    cartItemsContainer.innerHTML = "";
 
     if (cart.length === 0) {
-        cartItems.innerHTML = `
-            <p class="empty-message">
+        cartItemsContainer.innerHTML = `
+            <p class="empty-cart">
                 Your cart is currently empty.
             </p>
         `;
-
-        return;
     }
 
-    cartItems.innerHTML = cart.map(item => `
-        <div class="cart-item">
+    cart.forEach(item => {
+        const cartItem = document.createElement("div");
 
-            <div class="cart-item-image">
-                ${item.emoji}
-            </div>
+        cartItem.className = "cart-item";
+
+        cartItem.innerHTML = `
+            <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="cart-item-image"
+            >
 
             <div class="cart-item-details">
-                <h3>${item.name}</h3>
+                <h4>${item.name}</h4>
 
                 <p>Size: ${item.size}</p>
-                <p>Colour: ${item.colour}</p>
+
+                <p class="cart-item-price">
+                    ${formatPrice(item.price)}
+                </p>
 
                 <div class="cart-item-actions">
-
                     <button
                         class="quantity-button"
                         data-action="decrease"
@@ -399,142 +448,170 @@ function updateCart() {
                     >
                         Remove
                     </button>
-
                 </div>
             </div>
+        `;
 
-            <div class="cart-item-price">
-                ${formatPrice(item.price * item.quantity)}
-            </div>
+        cartItemsContainer.appendChild(cartItem);
+    });
 
-        </div>
-    `).join("");
-}
-
-// ==========================================
-// 10. QUANTITY AND REMOVE CONTROLS
-// ==========================================
-
-cartItems.addEventListener("click", event => {
-    const button = event.target.closest("button[data-action]");
-
-    if (!button) return;
-
-    const action = button.dataset.action;
-    const productId = Number(button.dataset.id);
-    const size = button.dataset.size;
-
-    const itemIndex = cart.findIndex(item =>
-        item.id === productId && item.size === size
+    const totalQuantity = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
     );
 
-    if (itemIndex === -1) return;
-
-    if (action === "increase") {
-        cart[itemIndex].quantity++;
-    }
-
-    if (action === "decrease") {
-        cart[itemIndex].quantity--;
-
-        if (cart[itemIndex].quantity <= 0) {
-            cart.splice(itemIndex, 1);
-        }
-    }
-
-    if (action === "remove") {
-        cart.splice(itemIndex, 1);
-    }
-
-    updateCart();
-});
-
-// ==========================================
-// 11. WHATSAPP CHECKOUT
-// ==========================================
-
-// Replace with a public business WhatsApp number.
-// Use international format without + or spaces.
-// This is a demonstration placeholder.
-
-const businessWhatsAppNumber = "2348000000000";
-
-checkoutButton.addEventListener("click", () => {
-    if (cart.length === 0) return;
-
-    const orderDetails = cart.map(item => {
-        return (
-            `${item.name}\n` +
-            `Size: ${item.size}\n` +
-            `Colour: ${item.colour}\n` +
-            `Quantity: ${item.quantity}\n` +
-            `Price: ${formatPrice(item.price * item.quantity)}`
-        );
-    }).join("\n\n");
-
-    const subtotal = cart.reduce(
+    const totalPrice = cart.reduce(
         (total, item) => total + item.price * item.quantity,
         0
     );
 
-    const message =
-        `Hello Sole District!\n\n` +
-        `I would like to enquire about the following order:\n\n` +
-        `${orderDetails}\n\n` +
-        `Subtotal: ${formatPrice(subtotal)}\n\n` +
-        `Please confirm availability. Thank you!`;
+    if (cartCount) {
+        cartCount.textContent = totalQuantity;
+    }
+
+    if (cartTotal) {
+        cartTotal.textContent = formatPrice(totalPrice);
+    }
+
+    if (checkoutButton) {
+        checkoutButton.disabled = cart.length === 0;
+    }
+}
+
+
+// =========================================
+// 11. CART QUANTITY AND REMOVE ACTIONS
+// =========================================
+
+if (cartItemsContainer) {
+    cartItemsContainer.addEventListener("click", event => {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const action = button.dataset.action;
+        const productId = Number(button.dataset.id);
+        const size = Number(button.dataset.size);
+
+        const item = cart.find(product =>
+            product.id === productId &&
+            product.size === size
+        );
+
+        if (!item) return;
+
+        if (action === "increase") {
+            item.quantity++;
+        }
+
+        if (action === "decrease") {
+            item.quantity--;
+
+            if (item.quantity <= 0) {
+                cart = cart.filter(product =>
+                    !(product.id === productId &&
+                    product.size === size)
+                );
+            }
+        }
+
+        if (action === "remove") {
+            cart = cart.filter(product =>
+                !(product.id === productId &&
+                product.size === size)
+            );
+        }
+
+        updateCart();
+    });
+}
+
+
+// =========================================
+// 12. WHATSAPP CHECKOUT
+// =========================================
+
+function checkoutOnWhatsApp() {
+    if (cart.length === 0) return;
+
+    const orderLines = cart.map(item => {
+        return `${item.name} | Size: ${item.size} | Quantity: ${item.quantity} | ${formatPrice(item.price * item.quantity)}`;
+    });
+
+    const totalPrice = cart.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0
+    );
+
+    const message = `
+Hello Sole District!
+
+I would like to enquire about the following items:
+
+${orderLines.join("\n")}
+
+Total: ${formatPrice(totalPrice)}
+
+Please confirm availability and delivery details.
+    `;
 
     const whatsappURL =
         `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(message)}`;
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer");
-});
+}
 
-// ==========================================
-// 12. GENERAL WHATSAPP ENQUIRY
-// ==========================================
+if (checkoutButton) {
+    checkoutButton.addEventListener(
+        "click",
+        checkoutOnWhatsApp
+    );
+}
 
-const whatsappLink = document.getElementById("whatsapp-link");
 
-whatsappLink.addEventListener("click", event => {
-    event.preventDefault();
+// =========================================
+// 13. GENERAL WHATSAPP ENQUIRY
+// =========================================
 
-    const message =
-        "Hello Sole District! I would like to make an enquiry about your footwear collection.";
+if (whatsappLink) {
+    whatsappLink.href =
+        `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(
+            "Hello Sole District! I would like to make an enquiry."
+        )}`;
 
-    const whatsappURL =
-        `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+    whatsappLink.target = "_blank";
+    whatsappLink.rel = "noopener noreferrer";
+}
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
-});
 
-// ==========================================
-// 13. MOBILE NAVIGATION
-// ==========================================
+// =========================================
+// 14. MOBILE NAVIGATION
+// =========================================
 
 const menuToggle = document.getElementById("menu-toggle");
-const navbar = document.getElementById("navbar");
+const navLinks = document.getElementById("nav-links");
 
-menuToggle.addEventListener("click", () => {
-    navbar.classList.toggle("active");
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
 
-    const isOpen = navbar.classList.contains("active");
+        const isOpen = navLinks.classList.contains("active");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-navbar.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navbar.classList.remove("active");
-
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-expanded", isOpen);
     });
-});
 
-// ==========================================
-// 14. INITIAL CART DISPLAY
-// ==========================================
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+}
 
+
+// =========================================
+// 15. INITIALISE WEBSITE
+// =========================================
+
+displayProducts(products);
 updateCart();
