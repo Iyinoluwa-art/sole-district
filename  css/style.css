@@ -56,11 +56,12 @@ a {
    3. HEADER AND NAVIGATION
 ===================================== */
 
+
 .header {
     background: var(--black);
     color: var(--white);
-    min-height: 80px;
-    padding: 18px 7%;
+    min-height: 100px;
+    padding: 25px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -71,11 +72,12 @@ a {
 }
 
 .logo {
-    font-size: 1.35rem;
+    font-size: 1.8rem;
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     white-space: nowrap;
 }
+
 
 .logo span {
     color: var(--purple);
