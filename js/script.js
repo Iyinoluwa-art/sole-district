@@ -115,13 +115,28 @@ const products = [
 ];
 
 // ==========================================
-// 2. CART STORAGE
+// 2. CART AND ELEMENT REFERENCES
 // ==========================================
 
 let cart = [];
 
+const productGrid = document.getElementById("product-grid");
+const cartCount = document.getElementById("cart-count");
+
+const cartButton = document.getElementById("cart-button");
+const cartSection = document.getElementById("cart-section");
+const closeCartButton = document.getElementById("close-cart");
+
+const cartItems = document.getElementById("cart-items");
+const cartTotal = document.getElementById("cart-total");
+
+const checkoutButton = document.getElementById("checkout-button");
+
+const searchInput = document.getElementById("search-input");
+const categoryFilter = document.getElementById("category-filter");
+
 // ==========================================
-// 3. FORMAT NAIRA PRICES
+// 3. PRICE FORMATTING
 // ==========================================
 
 function formatPrice(price) {
@@ -131,8 +146,6 @@ function formatPrice(price) {
 // ==========================================
 // 4. DISPLAY PRODUCTS
 // ==========================================
-
-const productGrid = document.getElementById("product-grid");
 
 function displayProducts(items) {
     productGrid.innerHTML = "";
@@ -197,11 +210,8 @@ function displayProducts(items) {
 displayProducts(products);
 
 // ==========================================
-// 5. SEARCH AND FILTER
+// 5. SEARCH AND CATEGORY FILTER
 // ==========================================
-
-const searchInput = document.getElementById("search-input");
-const categoryFilter = document.getElementById("category-filter");
 
 function filterProducts() {
     const searchTerm = searchInput.value.toLowerCase();
@@ -239,10 +249,45 @@ document.querySelectorAll(".category-card").forEach(card => {
 });
 
 // ==========================================
-// 7. ADD PRODUCTS TO CART
+// 7. CART OPENING AND CLOSING
 // ==========================================
 
-const cartCount = document.getElementById("cart-count");
+function openCart() {
+    cartSection.classList.add("active");
+    cartSection.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeCartButton.focus();
+}
+
+function closeCart() {
+    cartSection.classList.remove("active");
+    cartSection.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    cartButton.focus();
+}
+
+cartButton.addEventListener("click", openCart);
+
+closeCartButton.addEventListener("click", closeCart);
+
+// Close when the dark background is clicked
+cartSection.addEventListener("click", event => {
+    if (event.target === cartSection) {
+        closeCart();
+    }
+});
+
+// Close with Escape key
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" &&
+        cartSection.classList.contains("active")) {
+        closeCart();
+    }
+});
+
+// ==========================================
+// 8. ADD PRODUCTS TO CART
+// ==========================================
 
 productGrid.addEventListener("click", event => {
     const button = event.target.closest(".add-cart-button");
@@ -271,62 +316,183 @@ productGrid.addEventListener("click", event => {
         });
     }
 
-    updateCartCount();
+    updateCart();
 
     button.textContent = "Added!";
+
     setTimeout(() => {
         button.textContent = "Add to Cart";
     }, 1000);
 });
 
 // ==========================================
-// 8. UPDATE CART COUNT
+// 9. UPDATE CART DISPLAY
 // ==========================================
 
-function updateCartCount() {
+function updateCart() {
     const totalItems = cart.reduce(
         (total, item) => total + item.quantity,
         0
     );
 
     cartCount.textContent = totalItems;
-}
 
-// ==========================================
-// 9. CART BUTTON
-// ==========================================
-
-document.getElementById("cart-button").addEventListener("click", () => {
-    if (cart.length === 0) {
-        alert("Your shopping cart is empty.");
-        return;
-    }
-
-    const cartDetails = cart.map(item =>
-        `${item.name} | Size ${item.size} | Quantity: ${item.quantity}`
-    ).join("\n");
-
-    const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
+    const subtotal = cart.reduce(
+        (total, item) => total + item.price * item.quantity,
         0
     );
 
-    alert(
-        "YOUR SOLE DISTRICT CART\n\n" +
-        cartDetails +
-        "\n\nTotal: " + formatPrice(total)
+    cartTotal.textContent = formatPrice(subtotal);
+
+    checkoutButton.disabled = cart.length === 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <p class="empty-message">
+                Your cart is currently empty.
+            </p>
+        `;
+
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+
+            <div class="cart-item-image">
+                ${item.emoji}
+            </div>
+
+            <div class="cart-item-details">
+                <h3>${item.name}</h3>
+
+                <p>Size: ${item.size}</p>
+                <p>Colour: ${item.colour}</p>
+
+                <div class="cart-item-actions">
+
+                    <button
+                        class="quantity-button"
+                        data-action="decrease"
+                        data-id="${item.id}"
+                        data-size="${item.size}"
+                        aria-label="Decrease quantity"
+                    >−</button>
+
+                    <span class="quantity-number">
+                        ${item.quantity}
+                    </span>
+
+                    <button
+                        class="quantity-button"
+                        data-action="increase"
+                        data-id="${item.id}"
+                        data-size="${item.size}"
+                        aria-label="Increase quantity"
+                    >+</button>
+
+                    <button
+                        class="remove-item"
+                        data-action="remove"
+                        data-id="${item.id}"
+                        data-size="${item.size}"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="cart-item-price">
+                ${formatPrice(item.price * item.quantity)}
+            </div>
+
+        </div>
+    `).join("");
+}
+
+// ==========================================
+// 10. QUANTITY AND REMOVE CONTROLS
+// ==========================================
+
+cartItems.addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const productId = Number(button.dataset.id);
+    const size = button.dataset.size;
+
+    const itemIndex = cart.findIndex(item =>
+        item.id === productId && item.size === size
     );
+
+    if (itemIndex === -1) return;
+
+    if (action === "increase") {
+        cart[itemIndex].quantity++;
+    }
+
+    if (action === "decrease") {
+        cart[itemIndex].quantity--;
+
+        if (cart[itemIndex].quantity <= 0) {
+            cart.splice(itemIndex, 1);
+        }
+    }
+
+    if (action === "remove") {
+        cart.splice(itemIndex, 1);
+    }
+
+    updateCart();
 });
 
 // ==========================================
-// 10. WHATSAPP ENQUIRY
+// 11. WHATSAPP CHECKOUT
 // ==========================================
 
-// Replace this demo number with a public business
-// WhatsApp number in international format.
-// Do not include the + sign or spaces.
+// Replace with a public business WhatsApp number.
+// Use international format without + or spaces.
+// This is a demonstration placeholder.
 
 const businessWhatsAppNumber = "2348000000000";
+
+checkoutButton.addEventListener("click", () => {
+    if (cart.length === 0) return;
+
+    const orderDetails = cart.map(item => {
+        return (
+            `${item.name}\n` +
+            `Size: ${item.size}\n` +
+            `Colour: ${item.colour}\n` +
+            `Quantity: ${item.quantity}\n` +
+            `Price: ${formatPrice(item.price * item.quantity)}`
+        );
+    }).join("\n\n");
+
+    const subtotal = cart.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0
+    );
+
+    const message =
+        `Hello Sole District!\n\n` +
+        `I would like to enquire about the following order:\n\n` +
+        `${orderDetails}\n\n` +
+        `Subtotal: ${formatPrice(subtotal)}\n\n` +
+        `Please confirm availability. Thank you!`;
+
+    const whatsappURL =
+        `https://wa.me/${businessWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+});
+
+// ==========================================
+// 12. GENERAL WHATSAPP ENQUIRY
+// ==========================================
 
 const whatsappLink = document.getElementById("whatsapp-link");
 
@@ -343,7 +509,7 @@ whatsappLink.addEventListener("click", event => {
 });
 
 // ==========================================
-// 11. MOBILE NAVIGATION
+// 13. MOBILE NAVIGATION
 // ==========================================
 
 const menuToggle = document.getElementById("menu-toggle");
@@ -361,7 +527,14 @@ menuToggle.addEventListener("click", () => {
 navbar.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
         navbar.classList.remove("active");
+
         menuToggle.textContent = "☰";
         menuToggle.setAttribute("aria-expanded", "false");
     });
 });
+
+// ==========================================
+// 14. INITIAL CART DISPLAY
+// ==========================================
+
+updateCart();
