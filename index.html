@@ -4,49 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover your style at Sole District. Shop quality footwear for every occasion.">
+    <meta name="theme-color" content="#100d16">
 
-    <meta name="description" content="Discover your style at Sole District. Shop quality sneakers, formal shoes, heels, flats, sports shoes and sandals.">
-    <meta name="theme-color" content="#17121f">
+    <title>Sole District | Own Every Step</title>
 
-    <title>Sole District | Step Into Your Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <div class="announcement">
+        <p>STEP INTO SOMETHING DIFFERENT <span>✦</span> DISCOVER YOUR NEXT FAVOURITE</p>
+    </div>
+
     <header class="header">
         <a href="#home" class="logo" aria-label="Sole District home">
-            SOLE<span>DISTRICT.</span>
+            SOLE<span>DISTRICT</span><b>.</b>
         </a>
 
         <nav class="navbar" id="navbar" aria-label="Main navigation">
             <a href="#home">Home</a>
-            <a href="#categories">Categories</a>
+            <a href="#categories">Collections</a>
             <a href="#shop">Shop</a>
-            <a href="#about">About</a>
+            <a href="#about">Our Story</a>
             <a href="#contact">Contact</a>
         </nav>
 
         <div class="header-actions">
-            <button
-                class="cart-button"
-                id="cart-button"
-                type="button"
-                aria-label="Open shopping cart"
-            >
-                🛒 Cart (<span id="cart-count">0</span>)
+            <button class="cart-button" id="cart-button" type="button" aria-label="Open shopping cart">
+                BAG <span id="cart-count">0</span>
             </button>
 
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="navbar"
-            >
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="navbar">
                 ☰
             </button>
         </div>
@@ -54,89 +49,142 @@
 
     <main>
 
-        <!-- HERO -->
+        <!-- HERO CAMPAIGN -->
         <section class="hero" id="home">
 
             <div class="hero-content">
-                <p class="eyebrow">YOUR STYLE. YOUR STRIDE.</p>
+                <p class="eyebrow"><span></span> THE NEW FOOTWEAR CULTURE</p>
 
                 <h1>
-                    Step Into
-                    <span>Your Style.</span>
+                    OWN YOUR
+                    <span>EVERY</span>
+                    <span class="outline-text">STEP.</span>
                 </h1>
 
                 <p class="hero-description">
-                    From everyday essentials to statement footwear,
-                    discover shoes that move with you.
+                    More than footwear. It's how you show up.
+                    Find the pair that speaks your style.
                 </p>
 
-                <a href="#shop" class="primary-button">
-                    Explore Collection
-                </a>
+                <div class="hero-actions">
+                    <a href="#shop" class="primary-button">
+                        SHOP THE COLLECTION <span>↗</span>
+                    </a>
+                    <a href="#categories" class="secondary-link">Explore categories ↓</a>
+                </div>
 
-                <div class="hero-note">
-                    <span>01</span>
-                    <p>Find your fit. Express your style.</p>
+                <div class="hero-bottom-note">
+                    <span>SD / 001</span>
+                    <span>BUILT FOR YOUR EVERYDAY</span>
                 </div>
             </div>
 
-            <div class="hero-image" role="img" aria-label="Sole District footwear collection">
-                <div class="hero-image-decoration">SD</div>
+            <div class="hero-visual">
+                <div class="hero-visual-label">THE DISTRICT EDITION</div>
 
-                <div class="hero-image-text">
-                    <span>SOLE DISTRICT COLLECTION</span>
-                    <h2>Walk Bold.</h2>
-                    <p>Make every step count.</p>
+                <img
+                    src="assets/images/products/urban-flex.jpg"
+                    alt="Urban Flex footwear from Sole District"
+                    fetchpriority="high"
+                >
+
+                <div class="hero-side-text">MOVE DIFFERENTLY.</div>
+
+                <div class="hero-product-tag">
+                    <span>FEATURED STYLE</span>
+                    <strong>URBAN FLEX</strong>
+                    <a href="#shop">DISCOVER IT ↗</a>
                 </div>
+
+                <div class="hero-circle">SD</div>
+            </div>
+
+            <div class="hero-index">
+                <span>01</span>
+                <span class="hero-index-line"></span>
+                <span>04</span>
             </div>
 
         </section>
 
+        <!-- BRAND STRIP -->
+        <div class="brand-strip">
+            <div>FIND YOUR PACE <span>✳</span></div>
+            <div>MAKE YOUR MARK <span>✳</span></div>
+            <div>WALK YOUR WAY <span>✳</span></div>
+            <div>OWN YOUR STYLE <span>✳</span></div>
+        </div>
+
         <!-- CATEGORIES -->
         <section class="categories section" id="categories">
 
-            <div class="section-heading">
-                <p class="eyebrow">FIND YOUR FIT</p>
-                <h2>Shop by Category</h2>
-                <p>Something for every step and every occasion.</p>
+            <div class="section-topline">
+                <span>01 / THE COLLECTIONS</span>
+                <span>EXPLORE YOUR STYLE</span>
+            </div>
+
+            <div class="section-heading category-heading">
+                <div>
+                    <p class="eyebrow">FIND YOUR LANE</p>
+                    <h2>THE RIGHT PAIR.<br><span>YOUR KIND OF ENERGY.</span></h2>
+                </div>
+                <p>From everyday essentials to standout moments, there's a pair for every version of you.</p>
             </div>
 
             <div class="category-grid">
 
-                <button class="category-card" data-category="Sneakers" type="button">
-                    <span>01</span>
-                    <h3>Sneakers</h3>
-                    <p>Everyday comfort</p>
+                <button class="category-card category-one" data-category="Sneakers" type="button">
+                    <span class="category-number">01</span>
+                    <span class="category-arrow">↗</span>
+                    <div>
+                        <p>EVERYDAY ICONS</p>
+                        <h3>SNEAKERS</h3>
+                    </div>
                 </button>
 
-                <button class="category-card" data-category="Formal Shoes" type="button">
-                    <span>02</span>
-                    <h3>Formal Shoes</h3>
-                    <p>Classic sophistication</p>
+                <button class="category-card category-two" data-category="Formal Shoes" type="button">
+                    <span class="category-number">02</span>
+                    <span class="category-arrow">↗</span>
+                    <div>
+                        <p>TIMELESS CLASS</p>
+                        <h3>FORMAL</h3>
+                    </div>
                 </button>
 
-                <button class="category-card" data-category="Heels" type="button">
-                    <span>03</span>
-                    <h3>Heels</h3>
-                    <p>Make a statement</p>
+                <button class="category-card category-three" data-category="Heels" type="button">
+                    <span class="category-number">03</span>
+                    <span class="category-arrow">↗</span>
+                    <div>
+                        <p>OWN THE ROOM</p>
+                        <h3>HEELS</h3>
+                    </div>
                 </button>
 
-                <button class="category-card" data-category="Flats" type="button">
-                    <span>04</span>
-                    <h3>Flats</h3>
-                    <p>Simple and comfortable</p>
+                <button class="category-card category-four" data-category="Flats" type="button">
+                    <span class="category-number">04</span>
+                    <span class="category-arrow">↗</span>
+                    <div>
+                        <p>EFFORTLESS COMFORT</p>
+                        <h3>FLATS</h3>
+                    </div>
                 </button>
 
-                <button class="category-card" data-category="Sports Shoes" type="button">
-                    <span>05</span>
-                    <h3>Sports Shoes</h3>
-                    <p>Ready for movement</p>
+                <button class="category-card category-five" data-category="Sports Shoes" type="button">
+                    <span class="category-number">05</span>
+                    <span class="category-arrow">↗</span>
+                    <div>
+                        <p>MADE TO MOVE</p>
+                        <h3>SPORTS</h3>
+                    </div>
                 </button>
 
-                <button class="category-card" data-category="Sandals & Slippers" type="button">
-                    <span>06</span>
-                    <h3>Sandals & Slippers</h3>
-                    <p>Relaxed everyday style</p>
+                <button class="category-card category-six" data-category="Sandals & Slippers" type="button">
+                    <span class="category-number">06</span>
+                    <span class="category-arrow">↗</span>
+                    <div>
+                        <p>TAKE IT EASY</p>
+                        <h3>SANDALS</h3>
+                    </div>
                 </button>
 
             </div>
@@ -145,20 +193,23 @@
         <!-- SHOP -->
         <section class="shop section" id="shop">
 
-            <div class="section-heading">
-                <p class="eyebrow">THE COLLECTION</p>
-                <h2>Find Your Next Favourite</h2>
-                <p>Explore footwear selected for every occasion.</p>
+            <div class="section-topline">
+                <span>02 / THE LINE-UP</span>
+                <span>SELECT YOUR NEXT PAIR</span>
+            </div>
+
+            <div class="shop-heading">
+                <div>
+                    <p class="eyebrow">CURATED FOR YOU</p>
+                    <h2>FRESH <span>FINDS.</span></h2>
+                </div>
+                <p>Good shoes. Great energy. No ordinary steps.</p>
             </div>
 
             <div class="shop-controls">
-
-                <input
-                    type="search"
-                    id="search-input"
-                    placeholder="Search footwear..."
-                    aria-label="Search products"
-                >
+                <input type="search" id="search-input"
+                    placeholder="Search for your next pair..."
+                    aria-label="Search products">
 
                 <select id="category-filter" aria-label="Filter products by category">
                     <option value="All">All Categories</option>
@@ -169,109 +220,88 @@
                     <option value="Sports Shoes">Sports Shoes</option>
                     <option value="Sandals & Slippers">Sandals & Slippers</option>
                 </select>
-
             </div>
 
             <p class="product-result-count" id="product-result-count" aria-live="polite"></p>
 
-            <div class="product-grid" id="product-grid">
-                <!-- Products are generated by JavaScript. -->
-            </div>
+            <div class="product-grid" id="product-grid"></div>
 
+        </section>
+
+        <!-- BRAND STATEMENT -->
+        <section class="statement">
+            <div class="statement-inner">
+                <p class="eyebrow">NOT JUST ANOTHER SHOE STORE</p>
+                <h2>YOUR STEPS.<br><span>YOUR STATEMENT.</span></h2>
+                <p>Style starts from the ground up. Make yours count.</p>
+                <a href="#shop" class="statement-link">FIND YOUR NEXT PAIR ↗</a>
+            </div>
+            <div class="statement-mark">SD.</div>
         </section>
 
         <!-- ABOUT -->
         <section class="about section" id="about">
+            <div class="about-number">03 / OUR STORY</div>
 
             <div class="about-heading">
-                <p class="eyebrow">ABOUT SOLE DISTRICT</p>
-                <h2>Every Step Tells a Story.</h2>
+                <p class="eyebrow">THE SOLE DISTRICT PHILOSOPHY</p>
+                <h2>EVERY STEP<br>HAS A <span>STORY.</span></h2>
             </div>
 
             <div class="about-content">
                 <p>
                     Sole District is built around the idea that footwear
                     should express personality, confidence and comfort.
-                    Whatever your destination, make every step count.
+                    We believe your shoes are part of your story.
                 </p>
-
-                <a href="#shop" class="text-link">
-                    Discover the collection →
-                </a>
+                <p>
+                    Whatever your destination, whatever your pace,
+                    find the pair that feels like you.
+                </p>
+                <a href="#shop" class="text-link">DISCOVER THE COLLECTION ↗</a>
             </div>
-
         </section>
 
         <!-- CONTACT -->
         <section class="contact section" id="contact">
+            <p class="eyebrow">04 / LET'S CONNECT</p>
+            <h2>READY TO<br><span>MAKE YOUR MOVE?</span></h2>
+            <p>Questions about a product, size or availability? Get in touch with us.</p>
 
-            <p class="eyebrow">LET'S CONNECT</p>
-
-            <h2>Ready for Your Next Step?</h2>
-
-            <p>
-                Have a question about a product, size or availability?
-                We'd be happy to hear from you.
-            </p>
-
-            <a
-                href="#"
-                class="primary-button"
-                id="whatsapp-link"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Enquire on WhatsApp
+            <a href="#" class="primary-button" id="whatsapp-link"
+                target="_blank" rel="noopener noreferrer">
+                TALK TO US ON WHATSAPP ↗
             </a>
-
         </section>
 
     </main>
 
-    <!-- SHOPPING CART OVERLAY -->
-    <section
-        class="cart-section"
-        id="cart-section"
-        aria-label="Shopping cart"
-        aria-hidden="true"
-        hidden
-    >
+    <!-- SHOPPING CART -->
+    <section class="cart-section" id="cart-section"
+        aria-label="Shopping cart" aria-hidden="true" hidden>
 
         <div class="cart-backdrop" id="cart-backdrop"></div>
 
-        <aside
-            class="cart-container"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cart-title"
-        >
+        <aside class="cart-container" role="dialog" aria-modal="true"
+            aria-labelledby="cart-title">
 
             <div class="cart-header">
-
                 <div>
                     <p class="eyebrow">YOUR SELECTION</p>
-                    <h2 id="cart-title">Your Shopping Cart</h2>
+                    <h2 id="cart-title">YOUR BAG.</h2>
                 </div>
 
-                <button
-                    id="close-cart"
-                    class="close-cart"
-                    type="button"
-                    aria-label="Close shopping cart"
-                >
-                    ✕
-                </button>
-
+                <button id="close-cart" class="close-cart"
+                    type="button" aria-label="Close shopping cart">✕</button>
             </div>
 
             <div id="cart-items" class="cart-items">
-                <p class="empty-cart">Your cart is currently empty.</p>
+                <p class="empty-cart">Your bag is currently empty.</p>
             </div>
 
             <div class="cart-summary">
-
                 <div class="cart-total">
-                    <span>Subtotal</span>
+                    <span>SUBTOTAL</span>
                     <strong id="cart-total">₦0</strong>
                 </div>
 
@@ -279,49 +309,38 @@
                     Delivery charges, if applicable, are not included.
                 </p>
 
-                <button
-                    id="checkout-button"
+                <button id="checkout-button"
                     class="primary-button checkout-button"
-                    type="button"
-                    disabled
-                >
-                    Continue to WhatsApp
+                    type="button" disabled>
+                    CONTINUE TO WHATSAPP ↗
                 </button>
 
-                <button
-                    id="continue-shopping"
-                    class="continue-shopping"
-                    type="button"
-                >
-                    Continue shopping
+                <button id="continue-shopping"
+                    class="continue-shopping" type="button">
+                    CONTINUE SHOPPING
                 </button>
-
             </div>
 
         </aside>
-
     </section>
 
     <!-- FOOTER -->
     <footer class="footer">
+        <a href="#home" class="logo">SOLE<span>DISTRICT</span><b>.</b></a>
 
-        <a href="#home" class="logo">
-            SOLE<span>DISTRICT.</span>
-        </a>
-
-        <p>Step Into Your Style.</p>
+        <p class="footer-tagline">OWN YOUR EVERY STEP.</p>
 
         <div class="footer-links">
             <a href="#home">Home</a>
+            <a href="#categories">Collections</a>
             <a href="#shop">Shop</a>
-            <a href="#about">About</a>
+            <a href="#about">Our Story</a>
             <a href="#contact">Contact</a>
         </div>
 
         <p class="copyright">
             &copy; 2026 Sole District. All rights reserved.
         </p>
-
     </footer>
 
     <script src="js/script.js"></script>
