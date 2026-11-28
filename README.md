@@ -1,50 +1,238 @@
-Sole District — Footwear Store Website
-A responsive luxury-inspired footwear storefront built with HTML, CSS and vanilla JavaScript.
-Files
-index.html — page structure and content
-styles.css — responsive styling, layout and animations
-script.js — product catalogue and front-end interactions
-README.md — setup, customisation and deployment guide
-Run locally
-Download or clone this project.
-Keep all four files in the same folder.
-Open index.html in a browser. For the best development experience, use the VS Code Live Server extension.
-No build tools or package installation are required.
-Included features
-Luxury royal-purple visual identity with Playfair Display and Montserrat typography.
-Responsive desktop and mobile layouts.
-Mobile slide-out navigation.
-12 sample products across six footwear categories.
-Product search, category, price, size, colour and stock filters.
-Product sorting.
-Quick-view product details and size selection.
-Shopping bag with quantity changes and item removal.
-Demo checkout with delivery-zone fee examples.
-On-screen demo order confirmation.
-Sample order-tracking interface.
-Contact form and newsletter front-end feedback.
-WhatsApp contact link placeholder.
-IMPORTANT — before publishing for a real business
-This project is a front-end demonstration, not a production e-commerce system.
-In script.js, replace WHATSAPP_NUMBER with the official WhatsApp number. Use country code and digits only, e.g. 2348012345678 (do not include + or spaces).
-In index.html, replace hello@soledistrict.example with the real business email.
-Replace social media href="#" values with official profile links.
-Confirm every product image, name, colour, size, stock status and price. The current catalogue and images are sample content; external image URLs require an internet connection.
-The contact and newsletter forms currently show demo success messages; they do not send or store submissions.
-Checkout does not collect payment or transmit an order to a server. Delivery fees are illustrative examples and must be replaced with actual rates.
-The tracking page uses sample references only. It does not track real customer orders.
-Do not collect real customer personal information until a secure backend, privacy notice, access controls and appropriate data handling are implemented.
-For real payments and persistent orders, connect a secure backend/database and a trusted payment provider. Never store payment card details in front-end JavaScript.
-Deploy with GitHub Pages
-Create a new GitHub repository, for example sole-district.
-Upload index.html, styles.css, script.js and README.md to the repository root.
-Open Settings → Pages.
-Under Build and deployment, choose Deploy from a branch.
-Select the main branch and / (root) folder, then save.
-Wait for GitHub Pages to publish the site. The live URL will appear in the Pages settings.
-Accessibility and performance notes
-Images include descriptive alt text where appropriate and use lazy loading in the product list.
-Controls have labels or accessible names.
-The stylesheet respects prefers-reduced-motion.
-Product photos and Google Fonts are loaded from external services and may not appear offline.
-© Sole District — Own Every Step.
+
+# Sole District
+
+**Own Every Step.**
+
+Sole District is a modern footwear business website created to showcase and sell footwear across different styles and price ranges, from affordable everyday shoes to premium and luxury-inspired designs.
+
+The website provides a responsive shopping experience with product discovery, filtering, a shopping cart and WhatsApp-based order enquiries.
+
+---
+
+## Project Information
+
+**Project name:** Sole District  
+**Repository:** `sole-district`  
+**Project type:** Footwear e-commerce frontend  
+**Currency:** Nigerian Naira (₦)
+
+## Technologies
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Google Fonts
+- Unsplash image hosting
+- Browser localStorage
+- WhatsApp click-to-chat
+
+## Project Structure
+
+```text
+sole-district/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
+
+## Features
+
+### Shopping experience
+
+- Responsive product catalogue
+- Product categories
+- Product search
+- Product sorting
+- Price filtering
+- Shoe-size filtering
+- Colour filtering
+- Product detail windows
+- Product descriptions
+- Product prices
+- Available sizes and colours
+
+### Shopping cart
+
+- Add products to cart
+- Increase and decrease quantities
+- Remove products
+- Automatic subtotal calculation
+- Cart persistence using localStorage
+- WhatsApp-based checkout enquiry
+
+### Customer enquiries
+
+- WhatsApp product enquiries
+- General WhatsApp contact
+- Product information included in enquiry messages
+- Cart contents included in order enquiries
+
+### Design
+
+- Premium editorial-style layout
+- Dark and light section contrast
+- Responsive navigation
+- Mobile-friendly product grid
+- Product photography
+- Responsive shopping cart and product windows
+
+---
+
+## Installation
+
+1. Create a GitHub repository named `sole-district`.
+2. Create the four files in the repository root.
+3. Paste the corresponding code into each file.
+4. Save and commit your changes.
+5. Open `index.html` in a browser to preview the website.
+
+## Important Business Configuration
+
+Before publishing, open `script.js`.
+
+Find:
+
+```javascript
+const BUSINESS = {
+    name: "Sole District",
+    whatsappNumber: "2340000000000",
+    currency: "NGN",
+    storageKey: "sole_district_cart_v1"
+};
+```
+
+Replace the sample WhatsApp number with the business's official number.
+
+Use the international format without the plus sign, spaces or leading local zero.
+
+For example, a Nigerian number should begin with `234`.
+
+---
+
+## Managing Products
+
+Products are stored in the `products` array inside `script.js`.
+
+Each product has:
+
+- Unique product ID
+- Product name
+- Category
+- Selling price
+- Optional previous price
+- Product badge
+- Description
+- Image URL
+- Available colours
+- Available sizes
+- Featured status
+- Price tier
+
+To add a product, create another product object with a unique ID.
+
+To update a product, edit its existing object.
+
+To remove a product, remove its object from the array.
+
+### Supported categories
+
+- Sneakers
+- Heels
+- Formal
+- Casual
+- Sandals
+
+### Supported colour filters
+
+- Black
+- White
+- Brown
+- Red
+- Beige
+- Blue
+
+### Product price tiers
+
+- Everyday
+- Premium
+
+---
+
+## WhatsApp Ordering
+
+The checkout feature prepares a message containing:
+
+- Product names
+- Selected sizes
+- Selected colours
+- Quantities
+- Individual prices
+- Estimated subtotal
+
+The customer is then directed to WhatsApp to confirm availability and discuss delivery and payment.
+
+**Important:** This is an enquiry-based checkout, not an automated payment system. The business must confirm the order and payment arrangements.
+
+---
+
+## GitHub Pages Deployment
+
+1. Create the repository `sole-district`.
+2. Upload all four files.
+3. Open the repository's Settings.
+4. Select Pages.
+5. Under Build and deployment, choose Deploy from a branch.
+6. Select the `main` branch.
+7. Select `/ (root)`.
+8. Save.
+
+After GitHub finishes deployment, the website should be available at:
+
+`https://YOUR-GITHUB-USERNAME.github.io/sole-district/`
+
+---
+
+## Important Limitations
+
+This project is a static frontend.
+
+It currently does not include:
+
+- A server-side product database
+- Administrator product management
+- Automatic inventory management
+- Online card payments
+- Customer accounts
+- Server-side order storage
+- Automatic delivery calculations
+- Automated order confirmation
+
+The cart is saved in the visitor's browser. It does not synchronise between devices.
+
+For a larger commercial operation, a backend, secure payment integration and order-management system can be added later.
+
+---
+
+## Branding
+
+**Brand:** Sole District
+
+**Slogan:** Own Every Step.
+
+**Brand description:**
+
+Step into your individuality with footwear designed to make every entrance unforgettable. Find your style. Own your moment.
+
+**Visual identity:**
+
+- Deep plum-black
+- Warm cream
+- Muted gold
+- Editorial typography
+- Fashion-led product photography
+
+---
+
+Created for Sole District.
